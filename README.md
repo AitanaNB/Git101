@@ -2,7 +2,7 @@
 Yo no lo descargo porque ya lo tengo
 ## Flujo básico
  
-**clonar → rama → cambio → commit → push → pull request**
+**clonar → rama → cambio → commit → push → pull**
  
 ```bash
 git clone <url>
