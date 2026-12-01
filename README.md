@@ -1,5 +1,7 @@
 # Git101
 Yo no lo descargo porque ya lo tengo
+Aquí tengo otro cambio
+:D
 ## Flujo básico
  
 **clonar → rama → cambio → commit → push → pull**
