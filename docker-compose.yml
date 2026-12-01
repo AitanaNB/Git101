@@ -1,0 +1,51 @@
+services:
+  # servidor bbdd
+  bbdd:
+    image: mariadb:11
+    container_name: escrituras_sagradas
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./bbdd/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - pregonero
+
+  # servicio web xa acceso a la app
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: pregonero
+    restart: unless-stopped
+    ports:
+      - "5000:5000" # el otro me da problemas
+    environment:
+      DB_HOST: bbdd
+      DB_NAME: ${DB_DATABASE}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - bbdd
+      - pdfInator
+    networks:
+      - pregonero
+
+  #tercer servicio opcional Gotemberg
+  pdfInator:
+    image: gotenberg/gotenberg:8
+    container_name: pdfInator
+    networks:
+      - pregonero
+
+volumes:
+  mariadb_data:
+    name: mariadb_data
+
+networks:
+  pregonero:
+    driver: bridge
