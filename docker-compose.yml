@@ -1,5 +1,9 @@
 services:
   # servidor bbdd
+
+
+## buenas tardes va a dar conflicto jejej
+
   bbdd:
     image: mariadb:11
     container_name: escrituras_sagradas
